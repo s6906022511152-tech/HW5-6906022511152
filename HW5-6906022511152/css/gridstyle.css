@@ -6,18 +6,18 @@
 }
 
 body {
-    background-color: #f0f0f0;
+    background-color: #e3f2fd;
     color: #333;
 }
 
-/* Header รูปภาพ */
-header {
+/* Header & Footer รูปภาพ */
+header, footer {
     width: 100%;
     background-color: #0d1117;
     overflow: hidden;
 }
 
-header img {
+header img, footer img {
     width: 100%;
     height: auto;
     display: block;
@@ -37,44 +37,37 @@ nav a {
     margin-right: 20px;
 }
 
-/* Main Container Layout */
-.container {
-    display: flex;
+/* Grid Main Container Layout */
+.grid-container {
+    display: grid;
+    grid-template-columns: 2.8fr 1.2fr; /* แบ่งฝั่งเนื้อหาหลัก และ Sidebar */
+    gap: 15px;
     max-width: 1200px;
     margin: 15px auto;
-    gap: 15px;
     padding: 0 10px;
 }
 
 .left-content {
-    flex: 3;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 15px;
 }
 
-.sidebar {
-    flex: 1.2;
-    background-color: #82ccf9;
-    padding: 20px;
-    border-radius: 2px;
-}
-
-/* Card Boxes */
+/* Card Section Grid */
 .card {
     background-color: #82ccf9;
     padding: 20px;
     border-radius: 2px;
+    display: grid;
+    gap: 10px;
 }
 
 .card h2 {
     font-size: 20px;
-    margin-bottom: 10px;
 }
 
 .card p {
     font-size: 14px;
-    margin-bottom: 15px;
 }
 
 .card img {
@@ -85,7 +78,13 @@ nav a {
     border-radius: 4px;
 }
 
-/* Form Styling */
+/* Sidebar Form */
+.sidebar {
+    background-color: #82ccf9;
+    padding: 20px;
+    border-radius: 2px;
+}
+
 .sidebar h3 {
     margin-bottom: 15px;
     font-size: 18px;
@@ -116,8 +115,10 @@ nav a {
 }
 
 .radio-group, .checkbox-group {
-    display: flex;
-    gap: 10px;
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 12px;
     font-size: 13px;
     align-items: center;
     margin-top: 5px;
@@ -144,18 +145,4 @@ nav a {
     color: #555;
     margin-top: 10px;
     text-align: center;
-}
-
-/* Footer รูปภาพ */
-footer {
-    width: 100%;
-    background-color: #0d1117;
-    margin-top: 20px;
-    overflow: hidden;
-}
-
-footer img {
-    width: 100%;
-    height: auto;
-    display: block;
 }
